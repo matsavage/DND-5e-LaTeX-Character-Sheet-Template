@@ -21,6 +21,24 @@
 
 It is recommended to look at pre-existing character sheets in the `characters` directory when using this repository for the first time, each text input area of the character sheet is fillable with functions defined in the template, however it may require some trial and error to have the sheet looking as you intend.
 
+### 2024 character sheet
+
+This repository currently provides the original 5e sheet, not the 2024 sheet.
+For the 2024 layout, see [Sk1nk's separate template fork](https://github.com/Sk1nk/DND-2024-LaTeX-Character-Sheet-Template).
+It uses a different character API: for example, `\AddWeapon` takes four
+arguments instead of three, and spells are entered differently. Existing
+character files therefore need adapting rather than simply changing the
+render command.
+
+Keeping the 2024 sheet in the fork is the safer option for now. If the sheets
+are combined later, keep the current render commands and three-argument
+`\AddWeapon` compatible, add opt-in 2024 renderers and fields, and reuse shared
+calculations only where their rules and inputs agree. Integration would also
+need centered page layouts, configurable colours and image backgrounds,
+positioned inputs, examples, and regression tests for both editions. The
+[experimental 2024 branch](https://github.com/matsavage/DND-5e-LaTeX-Character-Sheet-Template/tree/114-update-to-include-dnd-2024-template)
+contains the initial artwork, but is not a finished, populated template.
+
 ## Compilation
 
 ### Overleaf
