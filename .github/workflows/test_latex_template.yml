@@ -45,19 +45,9 @@ jobs:
         mkdir archive
         cp -rL ./result/* ./archive
 
-     - name: Install Imagemagick
-       uses: mfinelli/setup-imagemagick@v8
-
-     - name: Install Ghostscript
-       id: install-ghostscript
-       run: |
-        sudo apt-get update -y
-        sudo apt-get install ghostscript -y
-
      - name: Compare test sheets with reference
-       if: always() && steps.install-ghostscript.conclusion == 'success'
        id: build-sheets-validation
-       run: make validate_test
+       run: nix --extra-experimental-features 'nix-command flakes' shell --inputs-from . nixpkgs#imagemagick nixpkgs#ghostscript nixpkgs#bc -c make validate_test
 
      - name: Copy difference output to archive directory
        if: always() && steps.build-sheets-validation.conclusion == 'success'

@@ -11,6 +11,7 @@ do
   filename=`basename $file`
 
   result="$(magick compare -metric mae result/${filename} tests/reference/${filename} difference_${filename%%.*}.png 2>&1)"
+  status=$?
 
   if [[ $result == *"attempt to perform an operation not allowed by the security policy"* ]]; then
     echo "Failed due to PDF security policy"
@@ -18,6 +19,10 @@ do
   fi
 
   similarity="$(echo $result | grep -oP '(?<=\().+?(?=\))')"
+  if (( status > 1 )) || [[ ! $similarity =~ ^([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)?$ ]]; then
+    echo "Failed to compare $file: $result"
+    exit 1
+  fi
   similarity_percent=$(awk '{ print $1 * 100 }' <<< $similarity)
 
   results+=($similarity_percent)
